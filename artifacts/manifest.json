@@ -1,0 +1,83 @@
+{
+  "app_name": "Riesgo de Inversiones Públicas",
+  "deployment_version": "v2",
+  "source_notebook": "Modelo_Consolidado_Riesgo_Inversiones Publicas_v2.ipynb",
+  "generated_at": "2026-08-29T14:34:46-05:00",
+  "dataset": {
+    "file": "Dataset_Maestro_92v.csv",
+    "sha256": "c1010cf70748a4c6ea0b8c38010320fc66eb93d9301bcc7564decb5b25930f74",
+    "rows": 64466,
+    "columns": 92,
+    "cui_unique": 64466,
+    "year_process": 2026
+  },
+  "versions": {
+    "python": "3.14.0",
+    "pandas": "2.3.3",
+    "numpy": "2.3.4",
+    "scikit_learn": "1.7.2",
+    "lightgbm": "4.6.0",
+    "joblib": "1.5.2"
+  },
+  "artifacts": {
+    "riesgo_financiero": "riesgo_financiero.pkl",
+    "riesgo_economico": "riesgo_economico.pkl",
+    "riesgo_operativo": "riesgo_operativo.pkl",
+    "riesgo_atraso": "riesgo_atraso.pkl",
+    "clusterizacion": "clusterizacion.pkl",
+    "app_data": "inversiones_app.parquet",
+    "model_metadata": "model_metadata.json",
+    "cluster_results": "data\\clustering\\resultado_clustering_detallado.csv"
+  },
+  "integrity": {
+    "riesgo_financiero": {
+      "file": "riesgo_financiero.pkl",
+      "bytes": 13823678,
+      "sha256": "e5b54b8a127380fbf5a991790a44016b6a09b4380b5f310ad67e92943dc65629"
+    },
+    "riesgo_economico": {
+      "file": "riesgo_economico.pkl",
+      "bytes": 382277,
+      "sha256": "086d1326ff4183c0ecb434fc706ef670bd1617b55c4def716050ddf595797cf7"
+    },
+    "riesgo_operativo": {
+      "file": "riesgo_operativo.pkl",
+      "bytes": 58749723,
+      "sha256": "174eba18b1d80fe5a491ba8a91c6ec87ddec6d32e037ed46765ea26f6ed21a39"
+    },
+    "riesgo_atraso": {
+      "file": "riesgo_atraso.pkl",
+      "bytes": 105962495,
+      "sha256": "e2847bf8a2523efefd603d41c911f0c91a97c32044449fbbb1b4cde36dff7b27"
+    },
+    "clusterizacion": {
+      "file": "clusterizacion.pkl",
+      "bytes": 23031,
+      "sha256": "72427002adaf5265446bc115bc8e45fbe559e075747307a58462ddec1594c94a"
+    },
+    "app_data": {
+      "file": "inversiones_app.parquet",
+      "bytes": 15278116,
+      "sha256": "f59f269ffdebbdf5253c45fc172787c9b7d615ec1bbf16c0b8e60e147331ff65"
+    },
+    "model_metadata": {
+      "file": "model_metadata.json",
+      "bytes": 3246,
+      "sha256": "5d3f57d90574e5bbb9c41c8d29176a8a5d9cd357122ad6f6ec04ebc25c8100b6"
+    },
+    "cluster_results": {
+      "file": "resultado_clustering_detallado.csv",
+      "bytes": 19493014,
+      "sha256": "5160c242f6fe2e073991a98d94c3ca4db40723de8d74ecb9b1061faf7eba41b0"
+    }
+  },
+  "portfolio": {
+    "default_cui": 2031100,
+    "rows": 64466,
+    "columns_source": 92,
+    "cui_unique": 64466,
+    "economic_top20_threshold": 0.658696911746311,
+    "global_method": "Índice 0-100: promedio de cuatro severidades normalizadas. Nivel global conservador: alto si existe un riesgo alto o dos alertas; medio si hay una alerta; bajo si no hay alertas. El componente económico usa cortes percentiles exploratorios, no un umbral operativo aprobado."
+  },
+  "elapsed_training_seconds": 80.65
+}

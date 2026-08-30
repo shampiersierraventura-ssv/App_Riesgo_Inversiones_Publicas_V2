@@ -1,0 +1,95 @@
+{
+  "financiero": {
+    "key": "riesgo_financiero",
+    "name": "Riesgo de baja ejecución financiera",
+    "model_family": "LightGBM optimizado y calibrado (isotónica, CV=3)",
+    "threshold": 0.1204,
+    "statistical_threshold": 0.31,
+    "level_thresholds": {
+      "medium": 0.1204,
+      "high": 0.31
+    },
+    "notebook_metrics": {
+      "roc_auc": 0.9659,
+      "brier": 0.0326,
+      "precision_operativa": 0.3403,
+      "recall_operativo": 0.9615,
+      "f1_operativo": 0.5027
+    },
+    "target_definition": "Al menos 50% del plazo transcurrido y ejecución financiera no mayor a 15%.",
+    "scope_note": "Diagnóstico del corte histórico; no es una calificación oficial."
+  },
+  "economico": {
+    "key": "riesgo_economico",
+    "name": "Riesgo económico por sobrecosto",
+    "model_family": "LightGBM",
+    "threshold": 0.33,
+    "statistical_threshold": 0.33,
+    "policy": "Top 20% exploratorio de la cartera",
+    "level_thresholds": {
+      "medium_percentile": 0.8,
+      "high_percentile": 0.9
+    },
+    "notebook_metrics": {
+      "average_precision_test": 0.4966,
+      "roc_auc_test": 0.6065,
+      "brier_test": 0.2428,
+      "precision_top20": 0.5508,
+      "recall_top20": 0.2744,
+      "lift_top20": 1.3716
+    },
+    "target_definition": "Costo actualizado al menos 20% mayor que el monto viable.",
+    "scope_note": "Resultado exploratorio: el notebook no aprueba un umbral de decisión operativo.",
+    "maturity_days": 730,
+    "portfolio_threshold": 0.658696911746311
+  },
+  "operativo": {
+    "key": "riesgo_operativo",
+    "name": "Riesgo operativo de paralización",
+    "model_family": "Random Forest optimizado y calibrado (isotónica, CV=3)",
+    "threshold": 0.1032,
+    "statistical_threshold": 0.24,
+    "level_thresholds": {
+      "medium": 0.1032,
+      "high": 0.24
+    },
+    "notebook_metrics": {
+      "roc_auc": 0.8983,
+      "brier": 0.0498,
+      "precision_operativa": 0.2878,
+      "recall_operativo": 0.7745,
+      "f1_operativo": 0.4197
+    },
+    "target_definition": "Existe al menos una obra paralizada asociada al CUI.",
+    "scope_note": "Modelo diagnóstico del estado observado en INFOBRAS."
+  },
+  "atraso": {
+    "key": "riesgo_atraso",
+    "name": "Riesgo de atraso físico",
+    "model_family": "Random Forest calibrado (Platt/sigmoide)",
+    "threshold": 0.3548,
+    "statistical_threshold": 0.3548,
+    "level_thresholds": {
+      "medium": 0.3548,
+      "high": 0.6
+    },
+    "notebook_metrics": {
+      "average_precision": 0.6483,
+      "roc_auc": 0.6991,
+      "brier": 0.2212,
+      "precision_operativa": 0.587,
+      "recall_operativo": 0.807
+    },
+    "target_definition": "Avance físico real acumulado menor que el programado.",
+    "scope_note": "Alerta temprana para revisión humana; no determina responsabilidad."
+  },
+  "cluster": {
+    "key": "clusterizacion",
+    "name": "Tipología multidimensional de inversiones",
+    "model_family": "RobustScaler + PCA (4) + K-Means (k=5)",
+    "training_rows": 44407,
+    "explained_variance": 0.8738554919057996,
+    "target_definition": "Agrupamiento descriptivo sobre nueve indicadores físico-financieros y operativos.",
+    "scope_note": "Segmento descriptivo; el ID no es ordinal ni un nivel de riesgo."
+  }
+}

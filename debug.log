@@ -1,0 +1,7 @@
+[0829/164930.184:ERROR:net\base\network_change_notifier_win.cc:194] WSALookupServiceBegin failed with: -1
+[0829/165141.244:ERROR:net\base\network_change_notifier_win.cc:194] WSALookupServiceBegin failed with: -1
+[0829/165323.711:ERROR:net\base\network_change_notifier_win.cc:194] WSALookupServiceBegin failed with: -1
+[0829/165348.956:ERROR:net\base\network_change_notifier_win.cc:194] WSALookupServiceBegin failed with: -1
+[0829/165423.467:ERROR:net\base\network_change_notifier_win.cc:194] WSALookupServiceBegin failed with: -1
+[0829/165513.512:ERROR:net\base\network_change_notifier_win.cc:194] WSALookupServiceBegin failed with: -1
+[0829/165527.594:ERROR:net\base\network_change_notifier_win.cc:194] WSALookupServiceBegin failed with: -1
