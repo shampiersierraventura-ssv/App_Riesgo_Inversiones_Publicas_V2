@@ -54,7 +54,7 @@ RISK_OBJECTIVES = {
         "apoyar la toma de decisiones de seguimiento y ejecución."
     ),
     "atraso": (
-        "Predecir ex ante, con información disponible antes o al inicio de la ejecución, si "
+        "Predecir con información disponible antes o al inicio de la ejecución, si "
         "una obra pública se atrasará o no, para facilitar la supervisión y la alerta temprana."
     ),
 }
